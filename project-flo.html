@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footwear pricing — Yerkebulan Bekbatyr</title>
+<meta name="description" content="Prices scraped from a Kazakhstani shoe shop, and a linear model that estimates the listed price.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23a08672'%3EYB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="p-hero">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="index.html">Yerkebulan Bekbatyr</a>
+    <ul>
+      <li><a href="index.html#work">All projects</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </nav>
+  <h1 class="p-title rise-in">Can a simple model predict what a shoe costs?</h1>
+  <div class="p-fig">
+    <div class="mono" data-count="93.57" data-dec="2" data-suf="%" aria-label="93.57%">93.57%</div>
+    <p class="lead soft">of the differences in shoe prices were explained on items the model had never seen.</p>
+  </div>
+  <div class="p-actions">
+    <a class="btn" href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing" target="_blank" rel="noopener">View the code <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn ghost" href="#data">See the data</a>
+    <a class="btn ghost" href="#result">Jump to the result</a>
+  </div>
+</header>
+<main>
+<section class="psec" aria-labelledby="q-h"><div class="grid">
+  <h2 id="q-h" data-reveal>Question</h2>
+  <div class="body" data-reveal style="--d:80ms"><p class="big">How do sale prices compare with original prices at FLO Kazakhstan, and how accurately can a straight-line (linear) model estimate the listed price?</p><p>A shop’s catalogue is full of discounts. I wanted to see how much of the final price is simply the original price, and how much brand, material and discount add.</p></div>
+</div></section>
+
+<section class="psec" id="data" aria-labelledby="d-h"><div class="grid">
+  <h2 id="d-h" data-reveal>Data</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p>I collected the data from flo.com.kz with Python (requests and BeautifulSoup), keeping to the site’s request delays. One row is one footwear listing, priced in Kazakhstani tenge (KZT).</p>
+    <dl class="dl"><div data-reveal><dd>10,000</dd><dt>Raw listings</dt></div><div data-reveal><dd>6,338</dd><dt>Cleaned items</dt></div><div data-reveal><dd>26</dd><dt>Cleaned fields</dt></div></dl>
+    <p>Cleaning removed repeated rows caused by overlapping pages and filled missing original prices with the current price (no discount). I kept very expensive items, because they are real luxury products, not typing errors.</p>
+    <div class="code-row"><a class="btn ghost" href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing/tree/main/techical%20part.zip" target="_blank" rel="noopener">Raw and cleaned CSV files <span class="arr" aria-hidden="true">↗</span></a></div>
+  </div>
+</div></section>
+
+<section class="psec" aria-labelledby="m-h"><div class="grid">
+  <h2 id="m-h" data-reveal>Method</h2>
+  <div class="body" data-reveal style="--d:80ms"><ul><li data-reveal style="--d:0ms"><b>Linear regression (ordinary least squares)</b> estimates the price as a weighted sum of original price, discount, brand, material and category. It is simple enough that every weight can be explained.</li><li data-reveal style="--d:70ms"><b>Words to numbers.</b> Brand, material and category were turned into 0/1 columns, one column per option.</li><li data-reveal style="--d:140ms"><b>A fair exam.</b> 80% of the items (5,070) for training and 20% (1,268) for testing, shuffled with a fixed seed so the result can be repeated.</li><li data-reveal style="--d:210ms"><b>Avoiding a leak.</b> I created a “savings” column (original minus current price) and then removed it, because it hands the model the answer. Without any price information a model reached only 0.35 on the R² score or less.</li></ul></div>
+</div></section>
+
+<section class="psec" id="result" aria-labelledby="r-h"><div class="grid">
+  <h2 id="r-h" data-reveal>Main result</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p class="big">On 1,268 unseen items, estimates were off by 2,224 KZT on average, about 11.45%, and explained 93.57% of price differences.</p>
+    <dl class="dl"><div data-reveal><dd>0.9357</dd><dt>R² score</dt></div><div data-reveal><dd>2,224 KZT</dd><dt>Average miss</dt></div><div data-reveal><dd>1,268</dd><dt>Test items</dt></div></dl>
+    <p>That last figure is the R² score (0.9357): 1 would mean a perfect match, 0 no better than guessing the average. Most items cost 5,000 to 30,000 KZT. The mean (17,421) is above the median (13,990) because a few luxury items reach 99,990 KZT. Original price (correlation 0.88 with the listed price) and discount (−0.43) matter most.</p><p><b>Limit.</b> This estimates the displayed price; it does not prove a discount is a good deal.</p>
+    
+  </div>
+</div>
+<div class="plot narrow" data-reveal><figure class="dark"><img src="assets/flo-price-distribution.png" width="930" height="714" alt="Histogram of selling prices in KZT for the cleaned listings, with the count of items on the vertical axis. The peak is near 8,000 and the tail reaches 100,000." loading="lazy"><figcaption><b>Key plot.</b> Distribution of selling prices. Horizontal axis: price in tenge (KZT). Vertical axis: number of items. Most items sit between 5,000 and 30,000 KZT, with a long tail of expensive ones.</figcaption></figure></div>
+</section>
+
+<section class="psec" aria-labelledby="w-h"><div class="grid">
+  <h2 id="w-h" data-reveal>The written report</h2>
+  <div class="body" data-reveal style="--d:80ms"><p>Each project also has an illustrated report that explains the method and the results in full. Three pages are shown here; select one to open the whole PDF.</p></div>
+</div>
+<div class="report"><a href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing/blob/main/report.pdf" target="_blank" rel="noopener" data-reveal style="--d:0ms"><img src="assets/report-flo-a.jpg" width="850" height="1100" alt="Report page 4: data cleaning and train/test split" loading="lazy"></a><a href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing/blob/main/report.pdf" target="_blank" rel="noopener" data-reveal style="--d:90ms"><img src="assets/report-flo-b.jpg" width="850" height="1100" alt="Report page 5: model metrics and figures" loading="lazy"></a><a href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing/blob/main/report.pdf" target="_blank" rel="noopener" data-reveal style="--d:180ms"><img src="assets/report-flo-c.jpg" width="850" height="1100" alt="Report page 6: limits and what did not work" loading="lazy"></a></div>
+</section>
+
+<section class="psec" aria-labelledby="l-h"><div class="grid">
+  <h2 id="l-h" data-reveal>What I learned</h2>
+  <div class="body" data-reveal style="--d:80ms"><p class="big">I learned that a feature built from the answer can leak it into a model, and that an average error in tenge is easier to explain than R² alone. Next I would look at the expensive items separately, where errors are larger, and try tree-based models.</p></div>
+</div></section>
+
+<section class="psec" aria-labelledby="c-h"><div class="grid">
+  <h2 id="c-h" data-reveal>Code and reproducibility</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p>To run it: open a terminal inside the <b>techical part.zip</b> folder, install the packages listed in the README, run <b>jupyter lab</b> and run the notebook from its EDA section down. Running from the very top scrapes live listings and needs internet.</p>
+    <div class="code-row"><a class="btn" href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing" target="_blank" rel="noopener">Code on GitHub <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing/blob/main/techical%20part.zip/Bekbatyr_Yerkebulan_HW1.ipynb" target="_blank" rel="noopener">Notebook (Jupyter) <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing/blob/main/report.pdf" target="_blank" rel="noopener">Illustrated report (PDF) <span class="arr" aria-hidden="true">↗</span></a></div>
+    <p class="credit">Data: collected by me from flo.com.kz for this analysis.</p>
+  </div>
+</div></section>
+</main>
+<a class="next" href="project-hotel.html"><span>Hotel arrivals →</span><small>Next project</small></a>
+
+<footer class="foot" id="contact-foot">
+  <div class="foot-top">
+    <div class="invite">
+      <p>Let’s talk<br>about data.</p>
+      <a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">Message me on LinkedIn <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Yerk03h" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html#work">Projects</a>
+    </nav>
+  </div>
+  <div class="credits"><span>© 2026 Yerkebulan Bekbatyr</span><span>Data science portfolio · SDS 307 Modern Regression Analysis</span></div>
+  <div class="big-name" aria-hidden="true">Yerkebulan</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

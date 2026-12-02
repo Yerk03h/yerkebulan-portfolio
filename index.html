@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yerkebulan Bekbatyr — Data Science Portfolio</title>
+<meta name="description" content="Portfolio of Yerkebulan Bekbatyr, third-year Statistics and Data Science student: forecasting and regression projects with code, data and plain-language write-ups.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23a08672'%3EYB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="#top">Yerkebulan Bekbatyr</a>
+    <ul>
+      <li><a href="#work">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </nav>
+  <div class="hero-body" id="top">
+    <h1 class="name" aria-label="Yerkebulan Bekbatyr">
+      <span class="line" aria-hidden="true"><span class="rise">Yerkebulan</span></span>
+      <span class="line" aria-hidden="true"><span class="rise">Bekbatyr<span class="glyph"><img src="assets/yerkebulan.jpg" width="1050" height="1400" alt="" fetchpriority="high"></span></span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="rise-late">Third-year Statistics and Data Science student building forecasts and regression models.</p>
+      <a class="btn rise-late" href="#work">See my projects <span class="arr" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="grid">
+    <h2 id="about-h" data-reveal>About me</h2>
+    <div class="about-text">
+      <p class="lead" data-reveal style="--d:80ms">I’m a third-year Statistics and Data Science student at Suleyman Demirel University, graduating in 2028.</p>
+      <p data-reveal style="--d:160ms">I use regression and forecasting to answer practical questions, and I try to explain in plain words what makes a prediction useful. In my projects I ask one clear question, test the model on data it has not seen, and say honestly where it falls short.</p>
+      <dl class="facts" data-reveal style="--d:240ms">
+        <div><dt>University</dt><dd>Suleyman Demirel University</dd></div>
+        <div><dt>Programme</dt><dd>Statistics and Data Science, year 3</dd></div>
+        <div><dt>Graduating</dt><dd>2028</dd></div>
+        <div><dt>Interests</dt><dd>Regression, forecasting, model evaluation</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="grid">
+    <h2 id="work-h" data-reveal>Selected projects</h2>
+    <div class="work-list">
+      <article class="proj" data-reveal style="--d:0ms">
+        <img class="proj-img-m" src="assets/hotel-forecast-errors.png" alt="Bar chart: forecast error for four methods; the adjusted forecast has the lowest error, 4.48 bookings per hotel-day." width="1290" height="568" loading="lazy">
+        <a class="proj-name" href="project-hotel.html">Hotel arrivals</a>
+        <p class="proj-line">A seven-day forecast of daily arrivals for two Portuguese hotels.</p>
+        <div class="proj-links">
+          <a class="tlink" href="project-hotel.html">Read the project</a>
+          <a class="tlink" href="https://github.com/Yerk03h/hotel-arrivals" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+      <article class="proj" data-reveal style="--d:70ms">
+        <img class="proj-img-m" src="assets/covid-correlation.png" alt="Heatmap of correlations between 11 predictors and hospitalization; age has the strongest link at 0.41." width="1290" height="568" loading="lazy">
+        <a class="proj-name" href="project-covid.html">COVID-19 hospitalization</a>
+        <p class="proj-line">Can age, sex and health conditions predict who is hospitalized, and how many does the model miss?</p>
+        <div class="proj-links">
+          <a class="tlink" href="project-covid.html">Read the project</a>
+          <a class="tlink" href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+      <article class="proj" data-reveal style="--d:140ms">
+        <img class="proj-img-m dark" src="assets/flo-price-distribution.png" alt="Histogram of shoe selling prices in tenge; most items cost between 5,000 and 30,000 with a long tail up to 100,000." width="1290" height="568" loading="lazy">
+        <a class="proj-name" href="project-flo.html">Footwear pricing</a>
+        <p class="proj-line">Prices scraped from a Kazakhstani shoe shop, and a linear model that estimates the listed price.</p>
+        <div class="proj-links">
+          <a class="tlink" href="project-flo.html">Read the project</a>
+          <a class="tlink" href="https://github.com/Yerk03h/FLO-Kazakhstan-Footwear-Pricing" target="_blank" rel="noopener">Code on GitHub</a>
+        </div>
+      </article>
+    </div>
+    <aside class="work-preview" aria-hidden="true">
+      <div class="frame">
+        <figure class="white"><img src="assets/hotel-forecast-errors.png" alt="" loading="lazy"><figcaption>Forecast error, four methods</figcaption></figure>
+        <figure class="white"><img src="assets/covid-correlation.png" alt="" loading="lazy"><figcaption>Correlations with hospitalization</figcaption></figure>
+        <figure class="dark"><img src="assets/flo-price-distribution.png" alt="" loading="lazy"><figcaption>Distribution of selling prices</figcaption></figure>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="stats" aria-labelledby="stats-h">
+  <div class="grid">
+    <h2 id="stats-h" data-reveal>Results at a glance</h2>
+    <div class="stat-grid">
+      <div class="stat" data-reveal><div class="fig" data-count="46.4" data-dec="1" data-suf="%">46.4%</div><p><b>Less forecasting error</b> for hotel arrivals than counting bookings on hand: 8.36 down to 4.48 bookings per hotel-day.</p></div>
+      <div class="stat" data-reveal style="--d:80ms"><div class="fig" data-count="76.97" data-dec="2" data-suf="%">76.97%</div><p><b>Accuracy</b> of the hospitalization model. It still flagged only 39.76% of patients who were hospitalized.</p></div>
+      <div class="stat" data-reveal style="--d:160ms"><div class="fig" data-count="93.57" data-dec="2" data-suf="%">93.57%</div><p><b>Of price differences explained</b> by the footwear model on items it had not seen (R² = 0.9357).</p></div>
+      <div class="stat" data-reveal><div class="fig" data-count="119390" data-sep>119,390</div><p><b>Hotel bookings</b> behind the arrivals forecast.</p></div>
+      <div class="stat" data-reveal style="--d:80ms"><div class="fig" data-count="391979" data-sep>391,979</div><p><b>Patient records</b> analysed in the COVID-19 project.</p></div>
+      <div class="stat" data-reveal style="--d:160ms"><div class="fig" data-count="6338" data-sep>6,338</div><p><b>Shoe listings</b> scraped and cleaned for the pricing project.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills" aria-labelledby="skills-h">
+  <div class="grid">
+    <h2 class="word" id="skills-h" data-reveal>Skills</h2>
+    <div class="bars" data-reveal style="--d:100ms">
+      <details class="bar" open>
+        <summary>Programming and data <span class="plus" aria-hidden="true">+</span></summary>
+        <ul>
+          <li><span>Python</span><span>All three projects</span></li>
+          <li><span>SQL</span><span>Querying data</span></li>
+          <li><span>pandas</span><span>Cleaning and reshaping data</span></li>
+          <li><span>NumPy</span><span>Calculations, odds ratios</span></li>
+        </ul>
+      </details>
+      <details class="bar">
+        <summary>Modeling and statistics <span class="plus" aria-hidden="true">+</span></summary>
+        <ul>
+          <li><span>Linear regression</span><span>Footwear pricing</span></li>
+          <li><span>Logistic regression</span><span>COVID-19 hospitalization</span></li>
+          <li><span>Forecasting</span><span>Hotel arrivals</span></li>
+          <li><span>Regularization</span><span>Comparing three strengths</span></li>
+          <li><span>Model evaluation</span><span>MAE, R², accuracy, recall</span></li>
+        </ul>
+      </details>
+      <details class="bar">
+        <summary>Libraries <span class="plus" aria-hidden="true">+</span></summary>
+        <ul>
+          <li><span>scikit-learn</span><span>Models, scaling, train/test splits</span></li>
+          <li><span>statsmodels</span><span>Regression analysis</span></li>
+          <li><span>Matplotlib and seaborn</span><span>Charts and heatmaps</span></li>
+        </ul>
+      </details>
+      <details class="bar">
+        <summary>Data collection <span class="plus" aria-hidden="true">+</span></summary>
+        <ul>
+          <li><span>requests and BeautifulSoup4</span><span>Scraping 10,000 shoe listings</span></li>
+          <li><span>ThreadPoolExecutor</span><span>Faster, polite downloading</span></li>
+        </ul>
+      </details>
+      <details class="bar">
+        <summary>Working practice <span class="plus" aria-hidden="true">+</span></summary>
+        <ul>
+          <li><span>Jupyter notebooks</span><span>Analysis you can rerun</span></li>
+          <li><span>Git and GitHub</span><span>Code, data and reports online</span></li>
+          <li><span>Leakage checks</span><span>Fair, time-aware testing</span></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="xp" aria-labelledby="xp-h">
+  <div class="grid">
+    <h2 id="xp-h" data-reveal>Experience and education</h2>
+    <div class="xp-rows">
+      <div class="xp-row" data-reveal><h3>Suleyman Demirel University</h3><p class="soft">Statistics and Data Science, third year, expected graduation 2028.</p></div>
+      <div class="xp-row" data-reveal style="--d:80ms"><h3>Beachside café administrator</h3><p class="soft">Customer-facing work in a hospitality setting.</p></div>
+      <div class="xp-row" data-reveal style="--d:160ms"><h3>Three complete data projects</h3><p class="soft">Each has a question, data, method, result, code and a written report, all public on GitHub.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <h2 class="sr" id="contact-h">Contact</h2>
+  <div class="contact-rows">
+    <div class="crow" data-reveal>Yerkebulan Bekbatyr</div>
+    <div class="crow" data-reveal>Statistics and Data Science</div>
+    <div class="crow" data-reveal>Suleyman Demirel University</div>
+    <a class="crow" data-reveal href="https://github.com/Yerk03h" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">→</span></a>
+    <a class="crow hello" data-reveal href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">Say hello <span class="round" aria-hidden="true"><span>→</span></span><span class="sr">on LinkedIn</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="contact-foot">
+  <div class="foot-top">
+    <div class="invite">
+      <p>Let’s talk<br>about data.</p>
+      <a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">Message me on LinkedIn <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Yerk03h" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html#work">Projects</a>
+    </nav>
+  </div>
+  <div class="credits"><span>© 2026 Yerkebulan Bekbatyr</span><span>Data science portfolio · SDS 307 Modern Regression Analysis</span></div>
+  <div class="big-name" aria-hidden="true">Yerkebulan</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COVID-19 hospitalization — Yerkebulan Bekbatyr</title>
+<meta name="description" content="Can age, sex and health conditions predict who is hospitalized, and how many does the model miss?">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23a08672'%3EYB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="p-hero">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="index.html">Yerkebulan Bekbatyr</a>
+    <ul>
+      <li><a href="index.html#work">All projects</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </nav>
+  <h1 class="p-title rise-in">Which COVID-19 patients end up in hospital?</h1>
+  <div class="p-fig">
+    <div class="mono" data-count="39.76" data-dec="2" data-suf="%" aria-label="39.76%">39.76%</div>
+    <p class="lead soft">of hospitalized patients were found by a model that scores 76.97% accuracy.</p>
+  </div>
+  <div class="p-actions">
+    <a class="btn" href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico" target="_blank" rel="noopener">View the code <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn ghost" href="#data">See the data</a>
+    <a class="btn ghost" href="#result">Jump to the result</a>
+  </div>
+</header>
+<main>
+<section class="psec" aria-labelledby="q-h"><div class="grid">
+  <h2 id="q-h" data-reveal>Question</h2>
+  <div class="body" data-reveal style="--d:80ms"><p class="big">How well can age, sex and recorded health conditions predict whether a confirmed COVID-19 patient is hospitalized?</p><p>I also wanted to know the price of being wrong: how many hospitalized patients does the model fail to flag?</p></div>
+</div></section>
+
+<section class="psec" id="data" aria-labelledby="d-h"><div class="grid">
+  <h2 id="d-h" data-reveal>Data</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p>A public Mexican COVID-19 dataset shared on Kaggle. One row is one patient record.</p>
+    <dl class="dl"><div data-reveal><dd>1,048,575</dd><dt>Records</dt></div><div data-reveal><dd>21</dd><dt>Variables</dt></div><div data-reveal><dd>391,979</dd><dt>Rows used</dt></div></dl>
+    <p>I kept confirmed cases with a recorded type of care. Of those, 71.61% were outpatients and 28.39% were hospitalized, so a model that always answers “outpatient” is already right 71.61% of the time. Any model has to beat that.</p>
+    <div class="code-row"><a class="btn ghost" href="https://www.kaggle.com/datasets/meirnizri/covid19-dataset" target="_blank" rel="noopener">Dataset on Kaggle (too large to store in the repository) <span class="arr" aria-hidden="true">↗</span></a></div>
+  </div>
+</div></section>
+
+<section class="psec" aria-labelledby="m-h"><div class="grid">
+  <h2 id="m-h" data-reveal>Method</h2>
+  <div class="body" data-reveal style="--d:80ms"><ul><li data-reveal style="--d:0ms"><b>Logistic regression</b> turns a patient’s characteristics into a probability of hospitalization. I chose it because each coefficient can be read as how much a condition changes the odds.</li><li data-reveal style="--d:70ms"><b>Eleven predictors:</b> age, sex, and nine yes/no conditions (diabetes, hypertension, obesity, asthma, chronic lung disease, weakened immunity, heart disease, chronic kidney disease, tobacco use). “Unknown” answers were treated as missing, not as numbers.</li><li data-reveal style="--d:140ms"><b>A fair exam.</b> 70% of records for training and 30% for testing, with the same share of hospitalized patients in both. Missing values and the age scale were learned from the training records only.</li><li data-reveal style="--d:210ms"><b>Two models, three penalties.</b> A simple model (age and diabetes) against the full one, and three regularization strengths, a penalty that stops coefficients growing too large.</li><li data-reveal style="--d:280ms"><b>Two scores.</b> Accuracy (share of patients classified correctly) and recall (share of hospitalized patients the model actually flags), using a cut-off of 0.5.</li></ul></div>
+</div></section>
+
+<section class="psec" id="result" aria-labelledby="r-h"><div class="grid">
+  <h2 id="r-h" data-reveal>Main result</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p class="big">The full model classified 76.97% of 117,594 test patients correctly, but flagged only 39.76% of those who were hospitalized.</p>
+    
+    <p>Always guessing “outpatient” scores 71.61%, so accuracy improved by only 5.36 points, while 60.24% of hospitalized patients were missed. With everything else equal, chronic kidney disease multiplied the odds of hospitalization by 2.85, being 16.46 years older by 2.42, and diabetes by 1.96.</p><p><b>Limits.</b> I compared regularization strengths on the test records, so a separate validation set would be cleaner. Lowering the cut-off would catch more patients at the cost of more false alarms.</p>
+    <div class="meter-wrap"><p><b>Hospitalized patients in the test set: 33,388</b></p><div class="meter" role="img" aria-label="13,275 of 33,388 hospitalized patients were flagged; 20,113 were missed"><div class="found">13,275</div><div class="missed">20,113</div></div><div class="meter-cap"><span>Flagged: 39.76% (this is the recall)</span><span>Missed: 60.24%</span></div></div>
+  </div>
+</div>
+<div class="plot narrow" data-reveal><figure class=""><img src="assets/covid-correlation.png" width="1400" height="1077" alt="Heatmap titled Correlations in the training data. The last column shows hospitalization: age 0.41, diabetes 0.26, hypertension 0.25, male 0.11, all other predictors below 0.13." loading="lazy"><figcaption><b>Key plot.</b> Correlations in the training data. Red means two things rise together, blue means one falls as the other rises; each cell shows the value rounded to two decimals. Read the last column: age (0.41), diabetes (0.26) and hypertension (0.25) relate most to hospitalization.</figcaption></figure></div>
+</section>
+
+<section class="psec" aria-labelledby="w-h"><div class="grid">
+  <h2 id="w-h" data-reveal>The written report</h2>
+  <div class="body" data-reveal style="--d:80ms"><p>Each project also has an illustrated report that explains the method and the results in full. Three pages are shown here; select one to open the whole PDF.</p></div>
+</div>
+<div class="report"><a href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico/blob/main/report.pdf" target="_blank" rel="noopener" data-reveal style="--d:0ms"><img src="assets/report-covid-a.jpg" width="850" height="1100" alt="Report page 1: abstract" loading="lazy"></a><a href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico/blob/main/report.pdf" target="_blank" rel="noopener" data-reveal style="--d:90ms"><img src="assets/report-covid-b.jpg" width="850" height="1100" alt="Report page 3: coefficients and odds ratios table" loading="lazy"></a><a href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico/blob/main/report.pdf" target="_blank" rel="noopener" data-reveal style="--d:180ms"><img src="assets/report-covid-c.jpg" width="850" height="1100" alt="Report page 4: predictions and confusion matrix" loading="lazy"></a></div>
+</section>
+
+<section class="psec" aria-labelledby="l-h"><div class="grid">
+  <h2 id="l-h" data-reveal>What I learned</h2>
+  <div class="body" data-reveal style="--d:80ms"><p class="big">I learned to look at recall as well as accuracy when one outcome is much rarer than the other. The model missed 60.24% of hospitalized patients at the 0.5 cut-off, so before using it I would choose the cut-off on separate validation data.</p></div>
+</div></section>
+
+<section class="psec" aria-labelledby="c-h"><div class="grid">
+  <h2 id="c-h" data-reveal>Code and reproducibility</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p>To run it: download the CSV, save it as <b>Covid Data.csv</b> next to the script, install pandas, NumPy, Matplotlib, seaborn and scikit-learn, then run <b>python3 code_part.py</b>.</p>
+    <div class="code-row"><a class="btn" href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico" target="_blank" rel="noopener">Code on GitHub <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico/blob/main/code_part.py" target="_blank" rel="noopener">Analysis script (code_part.py) <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/Yerk03h/Hospitalization-among-confirmed-COVID-19-cases-in-Mexico/blob/main/report.pdf" target="_blank" rel="noopener">Illustrated report (PDF) <span class="arr" aria-hidden="true">↗</span></a></div>
+    <p class="credit">Data: Mexico COVID-19 patient dataset on Kaggle (meirnizri/covid19-dataset).</p>
+  </div>
+</div></section>
+</main>
+<a class="next" href="project-flo.html"><span>Footwear pricing →</span><small>Next project</small></a>
+
+<footer class="foot" id="contact-foot">
+  <div class="foot-top">
+    <div class="invite">
+      <p>Let’s talk<br>about data.</p>
+      <a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">Message me on LinkedIn <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Yerk03h" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html#work">Projects</a>
+    </nav>
+  </div>
+  <div class="credits"><span>© 2026 Yerkebulan Bekbatyr</span><span>Data science portfolio · SDS 307 Modern Regression Analysis</span></div>
+  <div class="big-name" aria-hidden="true">Yerkebulan</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hotel arrivals — Yerkebulan Bekbatyr</title>
+<meta name="description" content="A seven-day forecast of daily arrivals for two Portuguese hotels.">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23a08672'%3EYB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<header class="p-hero">
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="index.html">Yerkebulan Bekbatyr</a>
+    <ul>
+      <li><a href="index.html#work">All projects</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </nav>
+  <h1 class="p-title rise-in">How many bookings will arrive next week?</h1>
+  <div class="p-fig">
+    <div class="mono" data-count="46.4" data-dec="1" data-suf="%" aria-label="46.4%">46.4%</div>
+    <p class="lead soft">less forecasting error than simply counting the reservations the hotel already has.</p>
+  </div>
+  <div class="p-actions">
+    <a class="btn" href="https://github.com/Yerk03h/hotel-arrivals" target="_blank" rel="noopener">View the code <span class="arr" aria-hidden="true">→</span></a>
+    <a class="btn ghost" href="#data">See the data</a>
+    <a class="btn ghost" href="#result">Jump to the result</a>
+  </div>
+</header>
+<main>
+<section class="psec" aria-labelledby="q-h"><div class="grid">
+  <h2 id="q-h" data-reveal>Question</h2>
+  <div class="body" data-reveal style="--d:80ms"><p class="big">Seven days before an arrival date, can a hotel do better than just counting the reservations it already has?</p><p>Two things can still change in that last week: some reservations fall through, and other guests book at the last minute. A good forecast has to allow for both.</p></div>
+</div></section>
+
+<section class="psec" id="data" aria-labelledby="d-h"><div class="grid">
+  <h2 id="d-h" data-reveal>Data</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p>Hotel Booking Demand, a public dataset of reservations at a city hotel in Lisbon and a resort hotel in the Algarve, Portugal. One row is one booking, with an arrival date between 1 July 2015 and 31 August 2017.</p>
+    <dl class="dl"><div data-reveal><dd>119,390</dd><dt>Rows</dt></div><div data-reveal><dd>32</dd><dt>Columns</dt></div><div data-reveal><dd>2</dd><dt>Hotels</dt></div></dl>
+    <p>An arrival means a booking that actually went ahead (its final status is checked out). A family with one reservation counts once.</p>
+    <div class="code-row"><a class="btn ghost" href="https://github.com/Yerk03h/hotel-arrivals/tree/main/data" target="_blank" rel="noopener">Data file in the repository <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-02-11" target="_blank" rel="noopener">Original dataset and dictionary <span class="arr" aria-hidden="true">↗</span></a></div>
+  </div>
+</div></section>
+
+<section class="psec" aria-labelledby="m-h"><div class="grid">
+  <h2 id="m-h" data-reveal>Method</h2>
+  <div class="body" data-reveal style="--d:80ms"><ul><li data-reveal style="--d:0ms"><b>Rewind the clock.</b> For every arrival date I rebuilt the list of reservations the hotel would have had seven days earlier, using only information that existed on that day.</li><li data-reveal style="--d:70ms"><b>Estimate who will show up.</b> For each hotel, customer type and booking lead time, I measured what share of reservations really arrived. Small groups are pulled toward the hotel average, so a few lucky or unlucky bookings cannot give an extreme estimate.</li><li data-reveal style="--d:140ms"><b>Estimate late bookings.</b> I averaged how many guests who booked in the final week still arrived, for the same hotel, month and weekday.</li><li data-reveal style="--d:210ms"><b>Add the parts.</b> Expected arrivals = reservations on hand, minus expected no-shows, plus expected late bookings.</li><li data-reveal style="--d:280ms"><b>Test it fairly.</b> I trained on bookings due through 30 November 2016 and tested on arrivals from 8 January to 31 August 2017, with a gap between the two so nothing leaks across. That gives 472 test hotel-days, and nothing was re-tuned on them.</li></ul></div>
+</div></section>
+
+<section class="psec" id="result" aria-labelledby="r-h"><div class="grid">
+  <h2 id="r-h" data-reveal>Main result</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p class="big">On days it had never seen, the forecast missed by 4.48 bookings on average, against 8.36 when only counting reservations on hand.</p>
+    
+    <p>That is 46.4% less error. “Error” here is the mean absolute error: the average gap between forecast and actual arrivals, in bookings per hotel per day. Each added piece helped, as the chart shows.</p><p><b>A caution.</b> At the Lisbon hotel the model over-estimated both cancellations (1,265 expected, 648 real) and late bookings (2,903 expected, 2,310 real). The two mistakes nearly cancelled, so the total looked better than its parts.</p>
+    
+  </div>
+</div>
+<div class="plot" data-reveal><figure class=""><img src="assets/hotel-forecast-errors.png" width="1290" height="568" alt="Horizontal bar chart titled Which forecast came closest. Mean absolute error in bookings per hotel-day: calendar only 13.06, bookings on hand 8.36, add late bookings only 5.73, adjusted forecast 4.48." loading="lazy"><figcaption><b>Key plot.</b> Which forecast came closest? Shorter bars are better. Horizontal axis: mean absolute error in bookings per hotel-day.</figcaption></figure></div>
+<div class="plot" data-reveal><figure class=""><img src="assets/hotel-monthly-errors.png" width="1290" height="568" alt="Line chart of monthly error from January to August 2017. The adjusted forecast stays near 4 to 6 bookings; counting bookings on hand starts near 16 and falls to about 5." loading="lazy"><figcaption>How the error changed through the test period (January to August 2017). The adjusted forecast helps most in winter, when late bookings matter most.</figcaption></figure></div>
+</section>
+
+<section class="psec" aria-labelledby="w-h"><div class="grid">
+  <h2 id="w-h" data-reveal>The written report</h2>
+  <div class="body" data-reveal style="--d:80ms"><p>Each project also has an illustrated report that explains the method and the results in full. Three pages are shown here; select one to open the whole PDF.</p></div>
+</div>
+<div class="report"><a href="https://github.com/Yerk03h/hotel-arrivals/blob/main/Hotel_Arrivals_Report.pdf" target="_blank" rel="noopener" data-reveal style="--d:0ms"><img src="assets/report-hotel-a.jpg" width="850" height="1100" alt="Report page 1: research question and main result" loading="lazy"></a><a href="https://github.com/Yerk03h/hotel-arrivals/blob/main/Hotel_Arrivals_Report.pdf" target="_blank" rel="noopener" data-reveal style="--d:90ms"><img src="assets/report-hotel-b.jpg" width="850" height="1100" alt="Report page 2: data and forecast design" loading="lazy"></a><a href="https://github.com/Yerk03h/hotel-arrivals/blob/main/Hotel_Arrivals_Report.pdf" target="_blank" rel="noopener" data-reveal style="--d:180ms"><img src="assets/report-hotel-c.jpg" width="850" height="1100" alt="Report page 3: evaluation on later arrivals" loading="lazy"></a></div>
+</section>
+
+<section class="psec" aria-labelledby="l-h"><div class="grid">
+  <h2 id="l-h" data-reveal>What I learned</h2>
+  <div class="body" data-reveal style="--d:80ms"><p class="big">I learned to check what information would really have existed on the day a forecast is made. Looking at cancellations and late bookings separately also showed me how a total that looks accurate can hide mistakes in both of its parts.</p></div>
+</div></section>
+
+<section class="psec" aria-labelledby="c-h"><div class="grid">
+  <h2 id="c-h" data-reveal>Code and reproducibility</h2>
+  <div class="body" data-reveal style="--d:80ms">
+    <p>To run it: install the packages in requirements.txt, then run <b>python run.py</b>. The data file is included, so it works offline.</p>
+    <div class="code-row"><a class="btn" href="https://github.com/Yerk03h/hotel-arrivals" target="_blank" rel="noopener">Code on GitHub <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/Yerk03h/hotel-arrivals/blob/main/src/forecast.py" target="_blank" rel="noopener">Main script (forecast.py) <span class="arr" aria-hidden="true">↗</span></a><a class="btn ghost" href="https://github.com/Yerk03h/hotel-arrivals/blob/main/Hotel_Arrivals_Report.pdf" target="_blank" rel="noopener">Illustrated report (PDF) <span class="arr" aria-hidden="true">↗</span></a></div>
+    <p class="credit">Data credit: Nuno Antonio, Ana de Almeida and Luís Nunes (2019), Hotel booking demand datasets, Data in Brief, volume 22, pages 41–49.</p>
+  </div>
+</div></section>
+</main>
+<a class="next" href="project-covid.html"><span>COVID-19 hospitalization →</span><small>Next project</small></a>
+
+<footer class="foot" id="contact-foot">
+  <div class="foot-top">
+    <div class="invite">
+      <p>Let’s talk<br>about data.</p>
+      <a class="btn" href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">Message me on LinkedIn <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Yerk03h" target="_blank" rel="noopener">GitHub</a>
+      <a href="index.html#work">Projects</a>
+    </nav>
+  </div>
+  <div class="credits"><span>© 2026 Yerkebulan Bekbatyr</span><span>Data science portfolio · SDS 307 Modern Regression Analysis</span></div>
+  <div class="big-name" aria-hidden="true">Yerkebulan</div>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
