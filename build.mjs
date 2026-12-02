@@ -1,6 +1,6 @@
 // Generates index.html and the three project pages from one content object.
 // Run:  node build.mjs
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const LINKEDIN = 'https://www.linkedin.com/in/yerkebulan-bekbatyr-36350b442';
 const GITHUB = 'https://github.com/Yerk03h';
@@ -209,7 +209,59 @@ const ICON = {
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   phone: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
 };
-const infoHtml = (p) => `<div class="pfig">${p.panel.fig}</div><p class="pfigtext">${p.panel.figText}</p>${p.panel.rows.map(([k, v]) => `<p><b>${k}.</b> ${v}</p>`).join('')}`;
+const CD = JSON.parse(readFileSync('charts-data.json', 'utf8'));
+const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+// Chart 1: forecast error by month (computed from results/daily_forecasts.csv of the hotel project)
+const hotelChart = () => {
+  const W = 360, H = 236, L = 40, R = 14, T = 52, B = 46, pw = W - L - R, ph = H - T - B, max = 18, n = CD.hotel.length;
+  const x = (i) => L + (pw * i) / (n - 1), y = (v) => T + ph * (1 - v / max);
+  const path = (k) => CD.hotel.map((d, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(d[k]).toFixed(1)}`).join(' ');
+  const yt = [0, 6, 12, 18].map((v) => `<text class="ct" x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v}</text>`).join('');
+  const xt = CD.hotel.map((d, i) => `<text class="ct" x="${x(i).toFixed(1)}" y="${H - B + 17}" text-anchor="middle">${d.m}</text>`).join('');
+  const dots = (k, cls) => CD.hotel.map((d, i) => `<circle class="${cls}" cx="${x(i).toFixed(1)}" cy="${y(d[k]).toFixed(1)}" r="3.5"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of the average forecast error per month in 2017. Counting bookings on hand starts near 16 bookings per hotel-day in January and falls to about 6 in August. The adjusted forecast stays between about 3 and 7.">
+<text class="cti" x="0" y="16">Forecast error by month, 2017</text>
+<text class="ct" x="0" y="34">Average miss, in bookings per hotel-day (lower is better)</text>
+${yt}<line class="cax" x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}"/>
+<path class="cl-muted" d="${path('onbooks')}"/><path class="cl-acc" d="${path('adj')}"/>${dots('onbooks', 'cd-muted')}${dots('adj', 'cd-acc')}
+<text class="ctl" x="${(x(2) + 4).toFixed(1)}" y="${(y(CD.hotel[2].onbooks) - 12).toFixed(1)}">Bookings on hand</text>
+<text class="ctl acc" x="${x(2).toFixed(1)}" y="${(y(CD.hotel[2].adj) + 26).toFixed(1)}">Adjusted forecast</text>
+${xt}<text class="ct" x="${(L + pw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">Arrival month, 2017</text></svg>`;
+};
+
+// Chart 2: why accuracy alone misleads (numbers from the COVID-19 report)
+const covidChart = () => {
+  const W = 360, H = 232, bw = 300, rows = [['Always guess “outpatient”', 71.61, false], ['The model’s accuracy', 76.97, false], ['Hospitalized patients found', 39.76, true]];
+  const bars = rows.map(([lab, v, hi], i) => {
+    const y0 = 62 + i * 50;
+    return `<text class="ctl${hi ? ' acc' : ''}" x="0" y="${y0}">${lab}</text><rect class="${hi ? 'cb-acc' : 'cb-muted'}" x="0" y="${y0 + 7}" width="${(bw * v / 100).toFixed(1)}" height="22"/><text class="ctv" x="${(bw * v / 100 + 8).toFixed(1)}" y="${y0 + 24}">${v}%</text>`;
+  }).join('');
+  const ticks = [0, 50, 100].map((v) => `<text class="ct" x="${bw * v / 100}" y="${H - 6}" text-anchor="${v === 0 ? 'start' : v === 100 ? 'end' : 'middle'}">${v}%</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart. Always guessing outpatient is right 71.61 percent of the time. The model is right 76.97 percent of the time. But it finds only 39.76 percent of the patients who were hospitalized.">
+<text class="cti" x="0" y="16">Accuracy hides the misses</text>
+<text class="ct" x="0" y="34">Share of cases, in percent (117,594 test patients)</text>
+${bars}${ticks}</svg>`;
+};
+
+// Chart 3: distribution of shoe prices (computed from the cleaned FLO data)
+const floChart = () => {
+  const W = 360, H = 236, L = 40, R = 10, T = 52, B = 46, pw = W - L - R, ph = H - T - B, max = 1600, bins = CD.flo.bins, n = bins.length, slot = pw / n;
+  const y = (v) => T + ph * (1 - v / max), span = 5000 * n;
+  const bars = bins.map((v, i) => `<rect class="cb-acc" x="${(L + i * slot + 1).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(slot - 2).toFixed(1)}" height="${(y(0) - y(v)).toFixed(1)}"/>`).join('');
+  const yt = [0, 500, 1000, 1500].map((v) => `<text class="ct" x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${fmt(v)}</text>`).join('');
+  const xt = [[0, '0'], [4, '20k'], [8, '40k'], [12, '60k']].map(([i, t]) => `<text class="ct" x="${(L + i * slot).toFixed(1)}" y="${H - B + 17}" text-anchor="start">${t}</text>`).join('');
+  const mx = L + pw * (CD.flo.median / span);
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram of the prices of ${fmt(CD.flo.n)} shoes in tenge. Most shoes cost between 5,000 and 20,000. The median price is ${fmt(CD.flo.median)}. A long tail of expensive shoes reaches almost 100,000.">
+<text class="cti" x="0" y="16">Shoe prices, ${fmt(CD.flo.n)} listings</text>
+<text class="ct" x="0" y="34">Number of shoes at each price</text>
+${yt}${bars}<line class="cax" x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}"/>
+<line class="cmed" x1="${mx.toFixed(1)}" y1="${T - 6}" x2="${mx.toFixed(1)}" y2="${y(0)}"/>
+<text class="ctl" x="${(mx + 8).toFixed(1)}" y="${T + 6}">Median ${fmt(CD.flo.median)}</text>
+${xt}<text class="ct" x="${(L + pw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle">Price in tenge (KZT)</text></svg>`;
+};
+const CHARTS = { 'hotel-arrivals': hotelChart, 'covid-hospitalization': covidChart, 'footwear-pricing': floChart };
+const infoHtml = (p) => `<div class="pchart">${CHARTS[p.slug]()}</div><div class="pfig">${p.panel.fig}</div><p class="pfigtext">${p.panel.figText}</p>${p.panel.rows.map(([k, v]) => `<p><b>${k}.</b> ${v}</p>`).join('')}`;
 
 const foot = (home) => `
 <footer class="foot" id="contact-foot">
