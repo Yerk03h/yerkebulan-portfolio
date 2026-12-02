@@ -182,6 +182,7 @@ const head = (title, desc, css = 'styles.css') => `<!doctype html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${css}">
+<link rel="stylesheet" href="cursor.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>`;
