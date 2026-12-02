@@ -2,10 +2,10 @@
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Optional colour preview: ?theme=navy or ?theme=forest
+  // Optional colour preview: ?theme=dark, ?theme=navy or ?theme=forest
   try {
     var t = new URLSearchParams(location.search).get('theme');
-    if (t === 'navy' || t === 'forest') root.setAttribute('data-theme', t);
+    if (t === 'dark' || t === 'navy' || t === 'forest') root.setAttribute('data-theme', t);
   } catch (e) {}
 
   var hasIO = 'IntersectionObserver' in window;

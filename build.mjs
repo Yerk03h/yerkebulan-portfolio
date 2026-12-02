@@ -176,8 +176,8 @@ const head = (title, desc, css = 'styles.css') => `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
-<meta name="theme-color" content="#111111">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23a08672'%3EYB%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#eaf1f8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2312356b'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' text-anchor='middle' fill='%23ffffff'%3EYB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
@@ -252,7 +252,7 @@ const indexHtml = () => `${head(`${NAME} — Data Science Portfolio`, 'Portfolio
     <h2 id="work-h" data-reveal>Selected projects</h2>
     <div class="work-list">
 ${projects.map((p, i) => `      <article class="proj" data-reveal style="--d:${i * 70}ms">
-        <img class="proj-img-m${p.previewBg === 'dark' ? ' dark' : ''}" src="${p.previewImg}" alt="${p.previewAlt}" width="1290" height="568" loading="lazy">
+        <img class="proj-img-m${p.previewBg === 'dark' ? ' dark' : ''}" src="${p.previewImg}" alt="${p.previewAlt}" width="${p.result.plots[0].w}" height="${p.result.plots[0].h}" loading="lazy">
         <a class="proj-name" href="${p.file}">${p.name}</a>
         <p class="proj-line">${p.line}</p>
         <div class="proj-links">

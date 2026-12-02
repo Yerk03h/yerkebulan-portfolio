@@ -1,16 +1,16 @@
 /* Yerkebulan Bekbatyr — portfolio. Direction: the name as a monument. */
 :root {
-  /* Palette references: swap these tokens, or preview with ?theme=navy / ?theme=forest */
-  --bg: #111111;
-  --surface: #1c1c1c;
-  --surface-2: #242424;
-  --ink: #f2f2f2;
-  --muted: #a3a3a3;
-  --accent: #a08672;
-  --accent-ink: #111111;
+  /* Ice blue and navy (light). Dark options: ?theme=dark / ?theme=navy / ?theme=forest */
+  --bg: #eaf1f8;
+  --surface: #dde8f3;
+  --surface-2: #d0ddeb;
+  --ink: #0b1220;
+  --muted: #46566b;
+  --accent: #12356b;
+  --accent-ink: #ffffff;
   --paper: #fefefe;      /* matches the portrait's own background */
-  --paper-ink: #111111;
-  --paper-muted: #4a4a4a;
+  --paper-ink: #0b1220;
+  --paper-muted: #46566b;
 
   --m: clamp(16px, 2.2vw, 32px);       /* the one pair of page margins */
   --gap: clamp(88px, 12vw, 200px);     /* gap between sections */
@@ -21,6 +21,10 @@
   --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --step-head: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   --step-big: clamp(2.5rem, 1.2rem + 4.6vw, 5rem);
+}
+:root[data-theme="dark"] {
+  --bg: #111111; --surface: #1c1c1c; --surface-2: #242424; --ink: #f2f2f2; --muted: #a3a3a3;
+  --accent: #a08672; --accent-ink: #111111;
 }
 :root[data-theme="navy"] {
   --bg: #0b1220; --surface: #141d2e; --surface-2: #1b2639; --ink: #eaf0f8; --muted: #9fb0c6;
@@ -279,7 +283,7 @@ a.crow:hover .arr { transform: translateX(-8px) rotate(-45deg); }
   .proj { padding-bottom: 44px; }
   .proj-name, .proj.active .proj-name { color: var(--ink); font-size: 9.6vw; transform: none; }
   .proj-line { color: var(--ink); }
-  .proj-img-m { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; margin-bottom: 14px; }
+  .proj-img-m { display: block; width: 100%; height: auto; background: #fff; margin-bottom: 14px; }
   .proj-img-m.dark { background: #1b1d20; }
   .stat-grid { grid-template-columns: 1fr 1fr; }
   .stat .fig { font-size: 8.6vw; }
@@ -288,6 +292,9 @@ a.crow:hover .arr { transform: translateX(-8px) rotate(-45deg); }
   .xp-row p { margin-top: 8px; }
   .crow { font-size: 8.6vw; min-height: 84px; flex-wrap: wrap; align-items: center; }
   .crow .arr { margin-left: auto; }
+  .hero { min-height: 500px; }
+  .foot { min-height: 0; }
+  .credits { margin-top: 56px; }
   .foot-links { margin-top: 28px; grid-auto-flow: column; grid-auto-columns: max-content; gap: 24px; }
   .invite p { font-size: 11vw; }
   .foot .btn { width: 100%; }
