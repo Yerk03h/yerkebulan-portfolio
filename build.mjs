@@ -16,6 +16,11 @@ const projects = [
     previewImg: 'assets/hotel-forecast-errors.png', previewBg: 'white',
     previewAlt: 'Bar chart: forecast error for four methods; the adjusted forecast has the lowest error, 4.48 bookings per hotel-day.',
     previewCap: 'Forecast error, four methods',
+    panel: { fig: '46.4%', figText: 'less forecasting error than counting the bookings a hotel already has.', rows: [
+      ['Question', 'Can a hotel predict next week’s arrivals better than just counting its reservations?'],
+      ['Data', '119,390 bookings at two Portuguese hotels, from 2015 to 2017.'],
+      ['Method', 'Rebuilt each day’s booking list seven days earlier, then added expected cancellations and late bookings.'],
+      ['Result', 'The average miss fell from 8.36 to 4.48 bookings per hotel per day.']] },
     title: 'How many bookings will arrive next week?',
     mono: { count: 46.4, dec: 1, suf: '%' },
     monoText: 'less forecasting error than simply counting the reservations the hotel already has.',
@@ -72,6 +77,11 @@ const projects = [
     previewImg: 'assets/covid-correlation.png', previewBg: 'white',
     previewAlt: 'Heatmap of correlations between 11 predictors and hospitalization; age has the strongest link at 0.41.',
     previewCap: 'Correlations with hospitalization',
+    panel: { fig: '39.76%', figText: 'of hospitalized patients were found, even though 76.97% of cases were classified correctly.', rows: [
+      ['Question', 'How well do age, sex and health conditions predict who is hospitalized?'],
+      ['Data', '391,979 confirmed-case records from a public Mexican COVID-19 dataset.'],
+      ['Method', 'Logistic regression with 11 predictors, tested on 30% of records held back.'],
+      ['Result', 'Accuracy looked good, but the model missed 60.24% of hospitalized patients.']] },
     title: 'Which COVID-19 patients end up in hospital?',
     mono: { count: 39.76, dec: 2, suf: '%' },
     monoText: 'of hospitalized patients were found by a model that scores 76.97% accuracy.',
@@ -123,6 +133,11 @@ const projects = [
     previewImg: 'assets/flo-price-distribution.png', previewBg: 'dark',
     previewAlt: 'Histogram of shoe selling prices in tenge; most items cost between 5,000 and 30,000 with a long tail up to 100,000.',
     previewCap: 'Distribution of selling prices',
+    panel: { fig: '93.57%', figText: 'of the differences in shoe prices were explained on items the model had never seen.', rows: [
+      ['Question', 'Can a simple linear model predict a shoe’s listed price?'],
+      ['Data', '6,338 shoe listings scraped from flo.com.kz, with prices in tenge.'],
+      ['Method', 'Linear regression on original price, discount, brand, material and category.'],
+      ['Result', 'On average the estimate was off by 2,224 KZT, about 11.45%.']] },
     title: 'Can a simple model predict what a shoe costs?',
     mono: { count: 93.57, dec: 2, suf: '%' },
     monoText: 'of the differences in shoe prices were explained on items the model had never seen.',
@@ -187,6 +202,15 @@ const head = (title, desc, css = 'styles.css') => `<!doctype html>
 </head>
 <body>`;
 
+const PHONE = '+7 705 445 78 48', PHONE_HREF = 'tel:+77054457848', EMAIL = 'saulekar99@gmail.com';
+const ICON = {
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.06c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.67 4.8 6.14V20.5h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7v5.18h-4v-11z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>'
+};
+const infoHtml = (p) => `<div class="pfig">${p.panel.fig}</div><p class="pfigtext">${p.panel.figText}</p>${p.panel.rows.map(([k, v]) => `<p><b>${k}.</b> ${v}</p>`).join('')}`;
+
 const foot = (home) => `
 <footer class="foot" id="contact-foot">
   <div class="foot-top">
@@ -194,14 +218,16 @@ const foot = (home) => `
       <p>Let’s talk<br>about data.</p>
       <a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">Message me on LinkedIn <span class="arr" aria-hidden="true">→</span></a>
     </div>
-    <nav class="foot-links" aria-label="Elsewhere">
-      <a href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="${GITHUB}" target="_blank" rel="noopener">GitHub</a>
-      <a href="${home}#work">Projects</a>
-    </nav>
+    <div class="foot-contact">
+      <div class="icons">
+        <a class="ico" href="${LINKEDIN}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICON.linkedin}</a>
+        <a class="ico" href="${GITHUB}" target="_blank" rel="noopener" aria-label="GitHub">${ICON.github}</a>
+      </div>
+      <a class="cline" href="${PHONE_HREF}">${ICON.phone}<span>${PHONE}</span></a>
+      <a class="cline" href="mailto:${EMAIL}">${ICON.mail}<span>${EMAIL}</span></a>
+    </div>
   </div>
-  <div class="credits"><span>© 2026 ${NAME}</span><span>Data science portfolio · SDS 307 Modern Regression Analysis</span></div>
-  <div class="big-name" aria-hidden="true">Yerkebulan</div>
+  <div class="credits"><span>© 2026 Data science portfolio</span><span>SDS 307 Modern Regression Analysis</span></div>
 </footer>
 <script src="app.js" defer></script>
 </body>
@@ -216,17 +242,18 @@ const indexHtml = () => `${head(`${NAME} — Data Science Portfolio`, 'Portfolio
       <li><a href="#work">Projects</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact-foot">Contact</a></li>
       <li><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </nav>
+  <div class="hero-photo"><img src="assets/yerkebulan.jpg" width="1050" height="1400" alt="Portrait of ${NAME}" fetchpriority="high"></div>
   <div class="hero-body" id="top">
     <h1 class="name" aria-label="${NAME}">
       <span class="line" aria-hidden="true"><span class="rise">Yerkebulan</span></span>
-      <span class="line" aria-hidden="true"><span class="rise">Bekbatyr<span class="glyph"><img src="assets/yerkebulan.jpg" width="1050" height="1400" alt="" fetchpriority="high"></span></span></span>
+      <span class="line" aria-hidden="true"><span class="rise">Bekbatyr</span></span>
     </h1>
     <div class="hero-sub">
-      <p class="rise-late">Third-year Statistics and Data Science student building forecasts and regression models.</p>
+      <p class="rise-late">Third-year Statistics and Data Science student</p>
       <a class="btn rise-late" href="#work">See my projects <span class="arr" aria-hidden="true">↓</span></a>
     </div>
   </div>
@@ -238,12 +265,15 @@ const indexHtml = () => `${head(`${NAME} — Data Science Portfolio`, 'Portfolio
     <div class="about-text">
       <p class="lead" data-reveal style="--d:80ms">I’m a third-year Statistics and Data Science student at Suleyman Demirel University, graduating in 2028.</p>
       <p data-reveal style="--d:160ms">I use regression and forecasting to answer practical questions, and I try to explain in plain words what makes a prediction useful. In my projects I ask one clear question, test the model on data it has not seen, and say honestly where it falls short.</p>
-      <dl class="facts" data-reveal style="--d:240ms">
-        <div><dt>University</dt><dd>Suleyman Demirel University</dd></div>
-        <div><dt>Programme</dt><dd>Statistics and Data Science, year 3</dd></div>
-        <div><dt>Graduating</dt><dd>2028</dd></div>
-        <div><dt>Interests</dt><dd>Regression, forecasting, model evaluation</dd></div>
-      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="xp" aria-labelledby="xp-h">
+  <div class="grid">
+    <h2 id="xp-h" data-reveal>Where I study</h2>
+    <div class="xp-rows">
+      <div class="xp-row" data-reveal><h3>Suleyman Demirel University (SDU)</h3><p class="soft">Bachelor’s degree in Statistics and Data Science, third year, expected graduation 2028.</p></div>
     </div>
   </div>
 </section>
@@ -253,18 +283,18 @@ const indexHtml = () => `${head(`${NAME} — Data Science Portfolio`, 'Portfolio
     <h2 id="work-h" data-reveal>Selected projects</h2>
     <div class="work-list">
 ${projects.map((p, i) => `      <article class="proj" data-reveal style="--d:${i * 70}ms">
-        <img class="proj-img-m${p.previewBg === 'dark' ? ' dark' : ''}" src="${p.previewImg}" alt="${p.previewAlt}" width="${p.result.plots[0].w}" height="${p.result.plots[0].h}" loading="lazy">
         <a class="proj-name" href="${p.file}">${p.name}</a>
         <p class="proj-line">${p.line}</p>
+        <div class="proj-info">${infoHtml(p)}</div>
         <div class="proj-links">
           <a class="tlink" href="${p.file}">Read the project</a>
           <a class="tlink" href="${GH(p.repo)}" target="_blank" rel="noopener">Code on GitHub</a>
         </div>
       </article>`).join('\n')}
     </div>
-    <aside class="work-preview" aria-hidden="true">
+    <aside class="work-preview">
       <div class="frame">
-${projects.map((p) => `        <figure class="${p.previewBg}"><img src="${p.previewImg}" alt="" loading="lazy"><figcaption>${p.previewCap}</figcaption></figure>`).join('\n')}
+${projects.map((p) => `        <div class="info">${infoHtml(p)}<a class="tlink" href="${p.file}">Read the full project</a></div>`).join('\n')}
       </div>
     </aside>
   </div>
@@ -289,6 +319,20 @@ ${projects.map((p) => `        <figure class="${p.previewBg}"><img src="${p.prev
     <h2 class="word" id="skills-h" data-reveal>Skills</h2>
     <div class="bars" data-reveal style="--d:100ms">
       <details class="bar" open>
+        <summary>Core skills <span class="plus" aria-hidden="true">+</span></summary>
+        <ul class="plain">
+          <li><span>Power BI</span></li>
+          <li><span>Python</span></li>
+          <li><span>SQL</span></li>
+          <li><span>Statistics &amp; Probability</span></li>
+          <li><span>Machine Learning</span></li>
+          <li><span>Data Cleaning &amp; Feature Engineering</span></li>
+          <li><span>Data Visualization</span></li>
+          <li><span>Deep Learning &amp; AI</span></li>
+          <li><span>MLOps &amp; Deployment</span></li>
+        </ul>
+      </details>
+      <details class="bar">
         <summary>Programming and data <span class="plus" aria-hidden="true">+</span></summary>
         <ul>
           <li><span>Python</span><span>All three projects</span></li>
@@ -334,27 +378,6 @@ ${projects.map((p) => `        <figure class="${p.previewBg}"><img src="${p.prev
   </div>
 </section>
 
-<section class="xp" aria-labelledby="xp-h">
-  <div class="grid">
-    <h2 id="xp-h" data-reveal>Experience and education</h2>
-    <div class="xp-rows">
-      <div class="xp-row" data-reveal><h3>Suleyman Demirel University</h3><p class="soft">Statistics and Data Science, third year, expected graduation 2028.</p></div>
-      <div class="xp-row" data-reveal style="--d:80ms"><h3>Beachside café administrator</h3><p class="soft">Customer-facing work in a hospitality setting.</p></div>
-      <div class="xp-row" data-reveal style="--d:160ms"><h3>Three complete data projects</h3><p class="soft">Each has a question, data, method, result, code and a written report, all public on GitHub.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="contact" aria-labelledby="contact-h">
-  <h2 class="sr" id="contact-h">Contact</h2>
-  <div class="contact-rows">
-    <div class="crow" data-reveal>${NAME}</div>
-    <div class="crow" data-reveal>Statistics and Data Science</div>
-    <div class="crow" data-reveal>Suleyman Demirel University</div>
-    <a class="crow" data-reveal href="${GITHUB}" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">→</span></a>
-    <a class="crow hello" data-reveal href="${LINKEDIN}" target="_blank" rel="noopener">Say hello <span class="round" aria-hidden="true"><span>→</span></span><span class="sr">on LinkedIn</span></a>
-  </div>
-</section>
 </main>
 ${foot('index.html')}`;
 
@@ -370,7 +393,7 @@ const projectHtml = (p, i) => {
       <li><a href="index.html#work">All projects</a></li>
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#skills">Skills</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#contact-foot">Contact</a></li>
       <li><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </nav>

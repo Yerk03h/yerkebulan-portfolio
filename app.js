@@ -60,7 +60,7 @@
 
   // Work index: the active project drives the fixed preview
   var projs = [].slice.call(document.querySelectorAll('.proj'));
-  var figs = [].slice.call(document.querySelectorAll('.frame figure'));
+  var figs = [].slice.call(document.querySelectorAll('.frame .info'));
   function activate(i) {
     projs.forEach(function (p, k) { p.classList.toggle('active', k === i); });
     figs.forEach(function (f, k) { f.classList.toggle('on', k === i); });
@@ -76,6 +76,25 @@
         es.forEach(function (e) { if (e.isIntersecting) activate(projs.indexOf(e.target)); });
       }, { rootMargin: '-42% 0px -48% 0px' });
       projs.forEach(function (p) { po.observe(p); });
+    }
+  }
+
+  // Smooth page changes in browsers without cross-document view transitions
+  if (!('CSSViewTransitionRule' in window)) {
+    root.classList.add('no-vt');
+    if (!reduce) {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a') : null;
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+        var href = a.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || /^(mailto|tel):/.test(href)) return;
+        var u = new URL(a.href, location.href);
+        if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+        e.preventDefault();
+        document.body.classList.add('leaving');
+        setTimeout(function () { location.href = a.href; }, 300);
+      });
+      window.addEventListener('pageshow', function (e) { if (e.persisted) document.body.classList.remove('leaving'); });
     }
   }
 })();
