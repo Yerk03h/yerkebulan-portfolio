@@ -246,12 +246,14 @@ const indexHtml = () => `${head(`${NAME} — Data Science Portfolio`, 'Portfolio
       <li><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
   </nav>
-  <div class="hero-photo"><img src="assets/yerkebulan.jpg" width="1050" height="1400" alt="Portrait of ${NAME}" fetchpriority="high"></div>
   <div class="hero-body" id="top">
-    <h1 class="name" aria-label="${NAME}">
-      <span class="line" aria-hidden="true"><span class="rise">Yerkebulan</span></span>
-      <span class="line" aria-hidden="true"><span class="rise">Bekbatyr</span></span>
-    </h1>
+    <div class="hero-row">
+      <h1 class="name" aria-label="${NAME}">
+        <span class="line" aria-hidden="true"><span class="rise">Yerkebulan</span></span>
+        <span class="line" aria-hidden="true"><span class="rise">Bekbatyr</span></span>
+      </h1>
+      <div class="hero-photo"><img src="assets/yerkebulan.jpg" width="1054" height="1280" alt="Portrait of ${NAME}" fetchpriority="high"></div>
+    </div>
     <div class="hero-sub">
       <p class="rise-late">Third-year Statistics and Data Science student</p>
       <a class="btn rise-late" href="#work">See my projects <span class="arr" aria-hidden="true">↓</span></a>
