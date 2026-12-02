@@ -13,7 +13,7 @@
   --paper-muted: #46566b;
 
   --m: clamp(16px, 2.2vw, 32px);       /* the one pair of page margins */
-  --gap: clamp(88px, 12vw, 200px);     /* gap between sections */
+  --gap: clamp(56px, 7vw, 112px);     /* gap between sections */
   --ease: cubic-bezier(.2, .7, .1, 1);
 
   --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
@@ -77,7 +77,7 @@ ul, ol { list-style: none; }
 .nav .btn { min-height: 40px; padding: 0 18px; font-size: 14px; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; background: var(--paper); color: var(--paper-ink); min-height: min(100svh, max(560px, 74vw)); display: flex; flex-direction: column; overflow: hidden; }
+.hero { position: relative; background: var(--paper); color: var(--paper-ink); min-height: min(100svh, max(540px, 44vw)); display: flex; flex-direction: column; overflow: hidden; }
 .hero .nav { position: relative; z-index: 2; }
 .hero .nav .btn { background: var(--paper-ink); color: var(--paper); }
 .hero-body { margin-top: auto; padding: 0 var(--m) clamp(20px, 3vw, 40px); }
@@ -220,7 +220,7 @@ a.crow:hover .arr { transform: translateX(-8px) rotate(-45deg); }
 .p-fig p { grid-column: 8 / -1; align-self: end; padding-bottom: 6px; max-width: 36ch; }
 .p-actions { display: flex; flex-wrap: wrap; gap: 12px; padding: clamp(28px, 4vw, 48px) var(--m) 0; }
 
-.psec { padding-block: clamp(72px, 9vw, 150px) 0; }
+.psec { padding-block: clamp(48px, 6vw, 96px) 0; }
 .psec .grid > h2 { grid-column: 1 / span 4; align-self: start; }
 .psec .body { grid-column: 5 / -1; display: grid; gap: 22px; }
 .psec .body p, .psec .body li { max-width: 62ch; }
@@ -292,7 +292,8 @@ a.crow:hover .arr { transform: translateX(-8px) rotate(-45deg); }
   .xp-row p { margin-top: 8px; }
   .crow { font-size: 8.6vw; min-height: 84px; flex-wrap: wrap; align-items: center; }
   .crow .arr { margin-left: auto; }
-  .hero { min-height: 500px; }
+  .hero { min-height: 0; }
+  .hero-body { padding-top: 24px; }
   .foot { min-height: 0; }
   .credits { margin-top: 56px; }
   .foot-links { margin-top: 28px; grid-auto-flow: column; grid-auto-columns: max-content; gap: 24px; }
@@ -374,4 +375,16 @@ details.bar ul.plain li span { color: var(--ink); text-align: left; max-width: n
   .p-fig .mono { font-size: 20vw; }
   .p-title { font-size: 6.6vw; }
   .next span { font-size: 7.5vw; }
+}
+
+/* ---------- Where I study: facts tiles ---------- */
+.edu-tiles { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+.tile { background: var(--surface); padding: clamp(20px, 2.4vw, 36px); transition: background-color .3s var(--ease), color .3s var(--ease), transform .45s var(--ease); }
+.tile:hover { background: var(--accent); color: var(--accent-ink); transform: translateY(-4px); }
+.tile .tv { display: block; font-size: var(--step-head); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+.tile .tl { display: block; margin-top: 10px; color: var(--muted); font-weight: 600; transition: color .3s; }
+.tile:hover .tl { color: var(--accent-ink); }
+@media (max-width: 820px) {
+  .edu-tiles { grid-template-columns: 1fr; }
+  .tile .tv { font-size: 6.8vw; }
 }
